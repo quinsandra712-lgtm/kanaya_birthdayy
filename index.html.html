@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kanaya!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffe4ec, #fff0f5, #ffd6e4);
+    color: #a64d70;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 55px 20px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.small-title {
+    display: inline-block;
+    background: #fff8fa;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 9vw, 68px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    display: block;
+    font-style: italic;
+    color: #d8759a;
+}
+
+.subtitle {
+    font-family: Arial, sans-serif;
+    color: #a76b82;
+    margin-bottom: 35px;
+}
+
+.cake {
+    font-size: 115px;
+    margin: 15px 0 30px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: #d8759a;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 7px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: #bd5e83;
+}
+
+.secondary {
+    background: #fff8fa;
+    color: #bd5e83;
+}
+
+.letter {
+    display: none;
+    background: rgba(255,255,255,0.85);
+    padding: 30px;
+    margin: 35px auto 0;
+    border-radius: 20px;
+    max-width: 520px;
+    text-align: left;
+    line-height: 1.9;
+    font-family: Arial, sans-serif;
+    color: #76515f;
+    box-shadow: 0 8px 25px rgba(180,90,120,0.1);
+    animation: appear 0.7s ease;
+}
+
+.letter h2 {
+    text-align: center;
+    font-family: Georgia, serif;
+    color: #c56589;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    margin-bottom: 15px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 13px;
+    color: #b77b91;
+    font-family: Arial, sans-serif;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="small-title">A SPECIAL DAY FOR SOMEONE ♡</div>
+
+    <h1>
+        Happy Birthday,
+        <span>Kanaya!</span>
+    </h1>
+
+    <p class="subtitle">
+        Today is all about you. You deserve the best! ♡
+    </p>
+
+    <div class="cake">🎂</div>
+
+    <button onclick="openLetter()">
+        💌 Open your letter
+    </button>
+
+    <button class="secondary" onclick="celebrate()">
+        ✨ Make a wish
+    </button>
+
+    <div class="letter" id="letter">
+        <h2>Dear Kanaya ♡</h2>
+
+        <p>
+            HAPPY BIRTHDAY, KANAYAAA!! 🎀
+            Selamat bertambah umur! Semoga di umur yang baru ini
+            banyak hal baik datang ke kehidupan lu.
+        </p>
+
+        <p>
+            Semoga semua yang lagi lu usahain bisa berjalan lancar,
+            makin banyak kebahagiaan, dan selalu dikelilingi orang-orang
+            yang tulus.
+        </p>
+
+        <p>
+            Jangan lupa bahagia, jangan terlalu sering overthinking,
+            dan jangan lupa traktir orang yang udah bikin website
+            sebagus ini. WKWKWK.
+        </p>
+
+        <p>
+            Anyway, keep being yourself. You deserve all the good
+            things in this world. Have the sweetest birthday ever!
+        </p>
+
+        <p style="text-align:right;">
+            With lots of love,<br>
+            Your favorite website maker ♡
+        </p>
+    </div>
+
+    <div class="footer">
+        Made with love, just for Kanaya ♡
+    </div>
+
+</div>
+
+<script>
+function openLetter() {
+    const letter = document.getElementById("letter");
+
+    if (letter.style.display === "block") {
+        letter.style.display = "none";
+    } else {
+        letter.style.display = "block";
+        letter.scrollIntoView({ behavior: "smooth" });
+    }
+}
+
+function celebrate() {
+    for (let i = 0; i < 30; i++) {
+        const item = document.createElement("div");
+
+        item.className = "floating";
+        item.innerHTML = ["💗", "🌸", "✨", "🎀"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.fontSize = (15 + Math.random() * 20) + "px";
+        item.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 6000);
+    }
+
+    alert("Make a wish, Kanaya! Semoga semua harapanmu terkabul! 💗");
+}
+</script>
+
+</body>
+</html>
